@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash Flow Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <main class="dashboard">
+
+    <header class="app-header">
+      <div class="header-content">
+        <p class="eyebrow">Personal Finance Tracker</p>
+        <h1>Cash Flow Dashboard</h1>
+        <p>Track your salary, expenses, and remaining balance in one place.</p>
+      </div>
+
+      <button class="currency-btn" type="button">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        INR
+      </button>
+    </header>
+
+    <section class="summary-section">
+      <article class="summary-card">
+        <div class="card-icon salary-icon">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+          <p>Total Salary</p>
+          <h2 id="salaryDisplay">₹0</h2>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon expense-icon">
+          <i class="fa-solid fa-arrow-trend-down"></i>
+        </div>
+        <div>
+          <p>Total Expenses</p>
+          <h2 id="expenseDisplay">₹0</h2>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon balance-icon">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <div>
+          <p>Remaining Balance</p>
+          <h2 id="balanceDisplay">₹0</h2>
+        </div>
+      </article>
+    </section>
+
+    <section class="form-section">
+      <article class="form-card">
+        <div class="section-heading">
+          <h2>Set Salary</h2>
+          <p>Enter your monthly salary.</p>
+        </div>
+
+        <form id="salaryForm">
+          <label for="salaryInput">Total Salary</label>
+          <input type="number" id="salaryInput" placeholder="Example: 50000" min="0" />
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-check"></i>
+            Set Salary
+          </button>
+        </form>
+      </article>
+
+      <article class="form-card">
+        <div class="section-heading">
+          <h2>Add Expense</h2>
+          <p>Add your spending details.</p>
+        </div>
+
+        <form id="expenseForm">
+          <label for="expenseName">Expense Name</label>
+          <input type="text" id="expenseName" placeholder="Example: Food" />
+
+          <label for="expenseAmount">Expense Amount</label>
+          <input type="number" id="expenseAmount" placeholder="Example: 1200" min="0" />
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Expense
+          </button>
+        </form>
+      </article>
+    </section>
+
+    <section class="message-section">
+      <p id="errorMessage" class="error-message"></p>
+      <p id="warningMessage" class="warning-message"></p>
+    </section>
+
+    <section class="content-section">
+      <article class="expense-card">
+        <div class="section-heading">
+          <h2>Expense History</h2>
+          <p>Your added expenses will appear here.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Expense</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="expenseTableBody">
+              <tr class="empty-row">
+                <td colspan="3">No expenses added yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="section-heading">
+          <h2>Expense Analysis</h2>
+          <p>Remaining balance vs total expenses.</p>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
