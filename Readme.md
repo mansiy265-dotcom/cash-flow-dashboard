@@ -33,3 +33,6 @@ A simple and responsive Cash Flow Dashboard built using HTML, CSS, and Vanilla J
 
 **Mansi Yadav**
 ## Git link 
+https://github.com/mansiy265-dotcom/cash-flow-dashboard
+## live demo link
+https://cash-flow-dashboard-sage.vercel.app/
